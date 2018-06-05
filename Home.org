@@ -1,1 +1,3 @@
 Welcome to the Ahead wiki!
+
+Here you can learn how to make programs in Ahead, how it works, etc.
