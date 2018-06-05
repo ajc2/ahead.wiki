@@ -1,5 +1,8 @@
 * Featured Links
 [[https://ajc2.xyz/projects/ahead][Ahead Homepage]]
+
 [[https://codegolf.stackexchange.com][PPCG]]
+
 [[esolangs.org/wiki/Befunge][Befunge]]
+
 [[esolangs.org/wiki/Fish][><>]]
