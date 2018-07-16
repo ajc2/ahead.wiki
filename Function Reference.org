@@ -9,7 +9,7 @@ There are a few terms in this reference that may need to be defined. The terms a
 * Movement
 | Character | Description                          |
 |-----------+--------------------------------------|
-| \^        | Go North.                            |
+| ^         | Go North.                            |
 | v         | Go South.                            |
 | <         | Go West.                             |
 | >         | Go East.                             |
