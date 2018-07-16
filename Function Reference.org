@@ -4,7 +4,7 @@
 There are a few terms in this reference that may need to be defined. The terms are used as shorthand so the descriptions do not become long and repetitive (bad things for tables to be.)
 
 - Bounce :: When the head bounces, it changes direction such that it begins traveling in the opposite direction on the next move.
-- True :: The value popped from the top of the stack is nonzero.
+- True :: The value popped from the top of the stack is nonzero. Thus, *false* is a zero value.
 
 * Movement
 | Character | Description                          |
@@ -25,4 +25,5 @@ There are a few terms in this reference that may need to be defined. The terms a
 | ?         | If true, bounce.                     |
 | x         | Go in a random direction.            |
 | X         | Go in a random *cardinal* direction. |
-| \vert     |                                      |
+| \vert     | If true, go North; else, go South.   |
+| _         | If true, go West; else, go East.     |
