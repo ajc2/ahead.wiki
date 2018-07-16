@@ -1,4 +1,4 @@
-#+OPTIONS: num:nil ^:{}
+#+OPTIONS: num:nil ^:{} ':nil
 
 * Glossary
 There are a few terms in this reference that may need to be defined. The terms are used as shorthand so the descriptions do not become long and repetitive (bad things for tables to be.)
