@@ -147,4 +147,4 @@ There is also a single *register* which holds a single value; the register start
 When the head encounters a sequence of digit characters on the board in the direction it is traveling, it will push that number to the stack. For example =10= pushes 10 when the head travels over it Eastward. This is unlike Befunge where encountering digit characters would push each digit to the stack individually.
 
 ** Picking Up Characters
-='= will pick up the character in the next cell encountered by the head. As in the above example, ='#o@= prints the character =#=.
+The function ='= will pick up the character in the next cell encountered by the head. As in the above example, ='#o@= prints the character =#=.
