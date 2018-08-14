@@ -30,11 +30,42 @@ Some characters change the head's direction of travel, which is the main way to 
 ^<
 #+END_SRC
 
-* Ahead's Unique Properties
-
 Ahead follows all of these basic rules of fungeoids, but takes many liberties in the design of the language features and included functions.
 
-** The Board
+
+* The Head
+The head is the moving pointer that determines the current position and flow of the program. As mentioned, its direction can be changed by certain functions. It is restricted to traveling only within the bounds of the fixed-size board created when the source file is loaded. The head can travel in eight directions: four cardinal and four diagonal, like you'd see on a compass.
+
+The head only knows its direction and the cell it is currently directly on. It can check neighboring cells as part of movement or other special functions, but that is all. Unlike Befunge, you do not have direct addressing to the entire board.
+
+** Head States
+The head has a few distinct *states* which change its behavior when moving or interpreting cells.
+
+*** Normal
+The head's /normal/ state is simply how it behaves by default. It can enter states through certain functions, and all other states return to the normal state in some way.
+
+*** Floating
+The head enters /floating/ state when it reaches a =~=. In this state, the head keeps traveling normally in its direction, while ignoring any functions or values. The head exits the floating state when it reaches another =~=.
+
+Floating is typically used to skip sections of code. This program, for example, does nothing, as the head floats over the actual contents.
+
+#+BEGIN_SRC ahead
+~"az"EW~@
+#+END_SRC
+
+*** String
+The /string/ state is very similar to other fungeoids. The head enters this state when reaching a ="= . First a 0 is pushed to the stack, and then the head continues travel as in floating state. Instead of evaluating cells, however, the character code of each cell is pushed to the stack. Reaching another ="= returns to string state.
+
+Because a 0 is pushed to the stack when this state is entered, this allows programs to work with null-terminated strings (though they have to be written backwards or vertically, depending on the head's direction.) Note that strings containing nulls will not be handled properly by some functions as a result.
+
+The "hello world" program takes advantage of the string features:
+
+#+BEGIN_SRC 
+"!dlroW ,olleH"W@
+#+END_SRC
+
+
+* The Board
 As mentioned earlier, source code is turned into a rectangular character grid called the board. This is the space where all program execution occurs, so it is important to understand its properties.
 
 In many fungeoids, the program space doesn't have a definite boundary or a fixed size. Sometimes it goes on forever, or it wraps around at the edges. This is not true for Ahead's boards.
@@ -57,13 +88,6 @@ IsO@
 #+END_SRC
 
 Any gaps in the program (such as lines too short) are filled in with space characters. Any characters without assigned meanings are ignored by the head, so space is treated as a universal NOP.
-
-** The Head
-The head is the moving pointer that determines the current position and flow of the program. As mentioned, its direction can be changed by certain functions. It is restricted to traveling only within the bounds of the fixed-size board created when the source file is loaded. The head can travel in eight directions: four cardinal and four diagonal, like you'd see on a compass.
-
-The head only knows its direction and the cell it is currently directly on. It can check neighboring cells as part of movement or other special functions, but that is all. Unlike Befunge, you do not have direct addressing to the entire board.
-
-The head also has a stack, which is used as its entire working memory, and a single register that can hold a single value. These will be explained later.
 
 ** The Edge
 The space beyond the edge of the board is undefined. It does not exist. It is impossible for the head to cross this boundary, enter this space, or access it in any way.
