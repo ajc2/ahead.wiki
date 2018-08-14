@@ -1,0 +1,13 @@
+#+OPTIONS: num:nil ^:{} ':nil
+
+Want to start programming in Ahead? Use this guide to quickly learn the ins-and-outs of the language!
+
+* Basics of 2D Languages
+Ahead belongs to a class of 2D grid-based programming languages, also known as /fungeoids/. [[http://esolangs.org/wiki/Befunge][Befunge]] was the original fungeoid, and Ahead borrows much from it and its descendants.
+
+Rather then your code being treated as a series of ordered statements and structures, it is simply broken  down into a 2D grid of characters. Newlines separate each row in the grid (and as such are not a part of it.) This grid is called the *board*.
+
+| =!= | =1= | =v= |
+| =>= | =@= | =+= |
+| =^= | =O= | =<= |
+
