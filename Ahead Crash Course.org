@@ -23,7 +23,7 @@ This source code:
 
 The characters on the board correspond to certain functions, values, and behaviors. Program execution occurs via the *head*, a sort of instruction pointer that travels the grid and evaluates each character it encounters. The head starts in the upper-left cell on the board, and travels right (or *East*.)
 
-Some characters change the head's direction of travel, which is the main way to handle control flow. The arrows =^v<>= change the head's traveling direction to their apparent direction, for example. An infinite loop might look like this:
+Some characters change the head's direction of travel, which is the main way to handle control flow. The arrows =^v<>= change the head's traveling direction to their corresponding direction (North, South, West, or East,) for example. An infinite loop might look like this:
 
 #+BEGIN_SRC ahead
 >v
@@ -52,4 +52,31 @@ IsO@
 |IsO@ | 2 lines
 |~>1O~|
 +-----+
+#+END_SRC
+
+Any gaps in the program (such as lines too short) are filled in with space characters. Any characters without assigned meanings are ignored by the head, so space is treated as a universal NOP.
+
+* The Head
+The head is the moving pointer that determines the current position and flow of the program. As mentioned, its direction can be changed by certain functions. It is restricted to traveling only within the bounds of the fixed-size board created when the source file is loaded.
+
+The head only knows its direction and the cell it is currently directly on. It can check neighboring cells as part of movement or other special functions, but that is all. Unlike Befunge, you do not have direct addressing to the entire board.
+
+The head also has a stack, which is used as its entire working memory, and a single register that can hold a single value. These will be explained later.
+
+* The Edge
+The space beyond the edge of the board is undefined. It does not exist. It is impossible for the head to cross this boundary, enter this space, or access it in any way.
+
+Say for example the head is traveling East and reaches the Eastern edge of the board. In Befunge, the head would wrap around to the Western edge and continue traveling East from there, essentially looping over that row forever or until redirected.
+
+#+BEGIN_SRC ahead
+/-> row >-\
+\---------/
+#+END_SRC
+
+In Ahead, however, the head cannot cross the edge. Instead, the head turns around and begins traveling West, toward the Western edge. This means the head is now crossing this row in /reverse/.
+
+#+BEGIN_SRC ahead
+--->|
+ row
+|<---
 #+END_SRC
