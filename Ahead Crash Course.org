@@ -30,9 +30,11 @@ Some characters change the head's direction of travel, which is the main way to 
 ^<
 #+END_SRC
 
+* Ahead's Unique Properties
+
 Ahead follows all of these basic rules of fungeoids, but takes many liberties in the design of the language features and included functions.
 
-* The Board
+** The Board
 As mentioned earlier, source code is turned into a rectangular character grid called the board. This is the space where all program execution occurs, so it is important to understand its properties.
 
 In many fungeoids, the program space doesn't have a definite boundary or a fixed size. Sometimes it goes on forever, or it wraps around at the edges. This is not true for Ahead's boards.
@@ -56,21 +58,20 @@ IsO@
 
 Any gaps in the program (such as lines too short) are filled in with space characters. Any characters without assigned meanings are ignored by the head, so space is treated as a universal NOP.
 
-* The Head
-The head is the moving pointer that determines the current position and flow of the program. As mentioned, its direction can be changed by certain functions. It is restricted to traveling only within the bounds of the fixed-size board created when the source file is loaded.
+** The Head
+The head is the moving pointer that determines the current position and flow of the program. As mentioned, its direction can be changed by certain functions. It is restricted to traveling only within the bounds of the fixed-size board created when the source file is loaded. The head can travel in eight directions: four cardinal and four diagonal, like you'd see on a compass.
 
 The head only knows its direction and the cell it is currently directly on. It can check neighboring cells as part of movement or other special functions, but that is all. Unlike Befunge, you do not have direct addressing to the entire board.
 
 The head also has a stack, which is used as its entire working memory, and a single register that can hold a single value. These will be explained later.
 
-* The Edge
+** The Edge
 The space beyond the edge of the board is undefined. It does not exist. It is impossible for the head to cross this boundary, enter this space, or access it in any way.
 
 Say for example the head is traveling East and reaches the Eastern edge of the board. In Befunge, the head would wrap around to the Western edge and continue traveling East from there, essentially looping over that row forever or until redirected.
 
 #+BEGIN_SRC ahead
-/-> row >-\
-\---------/
+:-> row >-:
 #+END_SRC
 
 In Ahead, however, the head cannot cross the edge. Instead, the head turns around and begins traveling West, toward the Western edge. This means the head is now crossing this row in /reverse/.
@@ -80,3 +81,5 @@ In Ahead, however, the head cannot cross the edge. Instead, the head turns aroun
  row
 |<---
 #+END_SRC
+
+When the head turns around, it's called a *bounce*. When the head bounces off the edge, it's an *edge bounce.* So as a general rule, when the head reaches somewhere it can't go, it bounces off and walks away.
