@@ -38,6 +38,13 @@ The head is the moving pointer that determines the current position and flow of 
 
 The head only knows its direction and the cell it is currently directly on. It can check neighboring cells as part of movement or other special functions, but that is all. Unlike Befunge, you do not have direct addressing to the entire board.
 
+** Board Entry
+When the program starts, the head has to enter the board. To do this, it will start at the upper-left cell and begin traveling East.
+
+If this cell is a wall, the head will keep looking left-to-right, top-to-bottom, until it finds a valid cell to start in. This ensures the head will never be within a wall. Regardless, its start direction will always be East.
+
+The empty 0x0 board is not a valid program and does nothing.
+
 ** Head States
 The head has a few distinct *states* which change its behavior when moving or interpreting cells.
 
@@ -107,3 +114,37 @@ In Ahead, however, the head cannot cross the edge. Instead, the head turns aroun
 #+END_SRC
 
 When the head turns around, it's called a *bounce*. When the head bounces off the edge, it's an *edge bounce.* So as a general rule, when the head reaches somewhere it can't go, it bounces off and walks away.
+
+** Walls
+A *wall* is a special kind of grid cell that behaves similarly to the edge. In code, it is written with a =#= character. When the head's next move will cause it to enter a wall cell, it bounces away, just like the edge. This allows you to create "obstacles" and leverage bouncing to your advantage in many more situations than just the edge.
+
+Unlike the edge, however, a wall will be passed over when the head is in string state or if it is being picked up by ='=. If this weren't the case, some things would be very difficult, or impossible, to program.
+
+In summary, these first two snippets will print =#=, but the last will not.
+
+#+BEGIN_SRC ahead
+"#"o@
+'#o@
+#o@
+#+END_SRC
+
+
+* Dealing With Data
+Of course, any language would be useless if it can't process data in some way. Luckily Ahead is rife with this capacity.
+
+** Data Types
+Ahead only has a single data type: the signed integer. The size is implementation defined, but it is usually 32 bits. Characters are represented by their Unicode codepoint.
+
+** The Stack
+The head has a single *stack* as its primary memory space. Literals on the board are pushed here when they are encountered, and most functions manipulate its contents. It can also be reversed and rotated, so you aren't strictly limited by its stackness.
+
+When the stack is empty, it will always produce a 0 when popped or read. This prevents stack underflow errors and can be used to your advantage.
+
+** The Register
+There is also a single *register* which holds a single value; the register starts off holding a 0. =&= will pop a value off the stack and store it to the register, and =t= will copy the register's value and push it to the stack. This enables you to store one important value and recall it repeatedly.
+
+** Numbers
+When the head encounters a sequence of digit characters on the board in the direction it is traveling, it will push that number to the stack. For example =10= pushes 10 when the head travels over it Eastward. This is unlike Befunge where encountering digit characters would push each digit to the stack individually.
+
+** Picking Up Characters
+='= will pick up the character in the next cell encountered by the head. As in the above example, ='#o@= prints the character =#=.
