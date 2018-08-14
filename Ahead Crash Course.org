@@ -7,7 +7,49 @@ Ahead belongs to a class of 2D grid-based programming languages, also known as /
 
 Rather then your code being treated as a series of ordered statements and structures, it is simply broken  down into a 2D grid of characters. Newlines separate each row in the grid (and as such are not a part of it.) This grid is called the *board*.
 
+This source code:
+
+#+BEGIN_SRC ahead
+!1v
+>@+
+^O<
+#+END_SRC
+
+...would become this board:
+
 | =!= | =1= | =v= |
 | =>= | =@= | =+= |
 | =^= | =O= | =<= |
 
+The characters on the board correspond to certain functions, values, and behaviors. Program execution occurs via the *head*, a sort of instruction pointer that travels the grid and evaluates each character it encounters. The head starts in the upper-left cell on the board, and travels right (or *East*.)
+
+Some characters change the head's direction of travel, which is the main way to handle control flow. The arrows =^v<>= change the head's traveling direction to their apparent direction, for example. An infinite loop might look like this:
+
+#+BEGIN_SRC ahead
+>v
+^<
+#+END_SRC
+
+Ahead follows all of these basic rules of fungeoids, but takes many liberties in the design of the language features and included functions.
+
+* The Board
+As mentioned earlier, source code is turned into a rectangular character grid called the board. This is the space where all program execution occurs, so it is important to understand its properties.
+
+In many fungeoids, the program space doesn't have a definite boundary or a fixed size. Sometimes it goes on forever, or it wraps around at the edges. This is not true for Ahead's boards.
+
+When a program is loaded, a fixed-size MxN board is created and filled with its characters, where N is the number of lines in the source and M is the length of the longest line in the file (excluding newline characters.)
+
+For example, this truth machine program forms a 5x2 board.
+
+#+BEGIN_SRC ahead
+IsO@
+~>1O~
+
+...becomes...
+
+5 chars
++-----+
+|IsO@ | 2 lines
+|~>1O~|
++-----+
+#+END_SRC
