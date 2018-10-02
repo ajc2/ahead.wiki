@@ -31,29 +31,33 @@ Additionally, if a function ever checks the stack, it will remove the value it i
 | \vert     | If true, go North; else, go South.   |
 | _         | If true, go West; else, go East.     |
 | ~         | Toggle Floating state.               |
+| h         | Turn the head by top.                |
+| H         | Set the head's directio to top.      |
 | j         | Skip the next cell.                  |
 
 * Math and Data
-| Character | Description                                        |
-|-----------+----------------------------------------------------|
-|           | <50>                                               |
-| +         | Add the top-of-stack to the second-of-stack.       |
+| Character | Description                                   |
+|-----------+-----------------------------------------------|
+|           | <45>                                          |
+| +         | Add the top-of-stack to the second-of-stack.  |
 | -         | Subtract the top-of-stack from the second-of-stack. |
-| *         | Multiply the top-of-stack by the second-of-stack.  |
-| /         | Divide the second-of-stack by the top-of-stack.    |
+| *         | Multiply the top-of-stack by the second-of-stack. |
+| /         | Divide the second-of-stack by the top-of-stack. |
 | %         | Find the remainder of division (as defined above). |
-| ;         | Find the modulo of second by top.                  |
-| m         | Negate the top-of-stack.                           |
-| a         | Find the absolute value of the top-of-stack.       |
+| ;         | Find the modulo of second by top.             |
+| m         | Negate the top-of-stack.                      |
+| a         | Find the absolute value of the top-of-stack.  |
 | p         | Raise the second-of-stack to the top-of-stackth power. |
 | E         | Pop two values and push all in that range, inclusive. |
-| =         | Push 1 if top two values are equal, else 0.        |
-| !         | If top-of-stack is 0, make it 1; else, make it 0.  |
-| )         | Push 1 if second is greater than top, else 0.      |
-| (         | Push 1 if second is less than top, else 0.         |
-| [         | Find the lesser of the top two stack items.        |
-| ]         | Find the greater of the top two stack items.       |
-| \         | Swap the top two stack items.                      |
+| =         | Push 1 if top two values are equal, else 0.   |
+| !         | If top-of-stack is 0, make it 1; else, make it 0. |
+| )         | Push 1 if second is greater than top, else 0. |
+| (         | Push 1 if second is less than top, else 0.    |
+| [         | Find the lesser of the top two stack items.   |
+| ]         | Find the greater of the top two stack items.  |
+| C         | Increment register.                           |
+| c         | Decrement register.                           |
+| \         | Swap the top two stack items.                 |
 
 * Stack Manipulation
 | Character | Description                                     |
@@ -69,23 +73,24 @@ Additionally, if a function ever checks the stack, it will remove the value it i
 | u         | Reverse the contents of the stack.              |
 
 * Input/Output
-| Character | Description                                        |
-|-----------+----------------------------------------------------|
-|           | <50>                                               |
-| i         | Read a character from standard in and push it.     |
-| I         | Parse a number from standard in and push it.       |
+| Character | Description                              |
+|-----------+------------------------------------------|
+|           | <50>                                     |
+| i         | Read a character from standard in and push it. |
+| I         | Parse a number from standard in and push it. |
 | o         | Print the top-of-stack to standard out as a character. |
 | O         | Print the top-of-stack to standard out as a number. |
+| S         | Read all chars from stdin until empty.   |
 | W         | Print characters off the stack to standard out until a 0. |
 
 * Misc/Special
-| Character | Description                                        |
-|-----------+----------------------------------------------------|
-|           | <50>                                               |
-| N         | Push a linefeed to the stack.                      |
-| "         | Toggle String state.                               |
-| k         | Execute the next cell /top-of-stack/ times.        |
+| Character | Description                                   |
+|-----------+-----------------------------------------------|
+|           | <45>                                          |
+| N         | Push a linefeed to the stack.                 |
+| "         | Toggle String state.                          |
+| k         | Execute the next cell /top-of-stack/ times.   |
 | K         | Repeat the next cell until the stack has one item. |
-| '         | Push the character in the next cell to the stack.  |
-| #         | Wall.                                              |
-| @         | Kill the head and terminate the program.           |
+| '         | Push the character in the next cell to the stack. |
+| #         | Wall.                                         |
+| @         | Kill the head and terminate the program.      |
